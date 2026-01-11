@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - القائمة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #800020; /* عنابي */
+            --secondary: #C0A080; /* بيج */
+            --bg: #fdfbf7;
+            --text: #333;
+            --nav-bg: rgba(255, 255, 255, 0.98);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Cairo', 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        /* إخفاء العناصر بناءً على اللغة المختارة */
+        html[lang="ar"] .lang-en { display: none !important; }
+        html[lang="en"] .lang-ar { display: none !important; }
+
+        /* --- Navbar --- */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: var(--nav-bg);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .logo { font-size: 1.2rem; font-weight: bold; color: var(--primary); text-decoration: none; }
+        .nav-links { list-style: none; display: flex; gap: 15px; margin: 0; padding: 0; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: bold; font-size: 0.9rem; }
+        .lang-btn { background: var(--primary); color: white; border: none; padding: 4px 12px; border-radius: 15px; cursor: pointer; font-family: inherit; font-size: 0.8rem; }
+
+        /* --- Header --- */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: var(--primary);
+            color: white;
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        header h1 { margin: 0 0 10px 0; font-size: 2rem; }
+
+        /* --- Container --- */
+        .menu-container { max-width: 800px; margin: 0 auto; padding: 0 15px; } 
+
+        /* --- Titles --- */
+        .section-separator { text-align: center; margin: 40px 0 30px; }
+        .section-title { font-size: 1.8rem; color: var(--primary); border-bottom: 2px solid var(--secondary); padding-bottom: 5px; }
+
+        /* --- Zig-Zag Cards --- */
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            height: 140px;
+        }
+
+        .item-image { flex: 0 0 40%; height: 100%; position: relative; }
+        .item-image img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .item-details { 
+            flex: 1; 
+            padding: 10px 15px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            height: 100%;
+        }
+
+        /* قواعد المحاذاة الصارمة:
+           إنجليزي = يسار
+           عربي = يمين
+        */
+        html[dir="ltr"] .item-details {
+            text-align: left;
+            align-items: flex-start; 
+        }
+
+        html[dir="rtl"] .item-details {
+            text-align: right;
+            align-items: flex-start;
+        }
+
+        .item-title { font-size: 1.1rem; color: var(--primary); margin: 0 0 5px 0; line-height: 1.2; }
+        .item-desc { 
+            color: #666; margin: 0 0 8px 0; font-size: 0.8rem; line-height: 1.3;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        
+        .item-price { font-size: 0.95rem; font-weight: bold; color: var(--secondary); }
+
+        /* تبديل أماكن الصور (زقزاق) */
+        .section-content .menu-item:nth-child(even) { flex-direction: row-reverse; }
+
+        footer { background: #222; color: #ccc; text-align: center; padding: 20px; margin-top: 50px; font-size: 0.8rem;}
+
+        @media (max-width: 480px) {
+            .menu-item { height: 130px; }
+            .item-title { font-size: 1rem; }
+            .item-desc { font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">
+            <span class="lang-ar">كافيه & حلا</span>
+            <span class="lang-en">Cafe & Sweet</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#coffee"><span class="lang-ar">القهوة</span><span class="lang-en">Coffee</span></a></li>
+            <li><a href="#sweets"><span class="lang-ar">الحلويات</span><span class="lang-en">Desserts</span></a></li>
+        </ul>
+        <button class="lang-btn" onclick="toggleLanguage()">AR/EN</button>
+    </nav>
+
+    <header>
+        <h1 class="lang-ar">BUNBOY</h1>
+        <h1 class="lang-en">BUNBOY</h1>
+    </header>
+
+    <div class="menu-container">
+
+        <div id="coffee" class="section-separator">
+            <h2 class="section-title">
+                <span class="lang-ar">القهوة</span>
+                <span class="lang-en">Coffee</span>
+            </h2>
+        </div>
+
+        <div class="section-content">
+            
+            <div class="menu-item">
+                <div class="item-image"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&q=80"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">سبانيش لاتيه</h3><h3 class="item-title lang-en">Spanish Latte</h3>
+                    <p class="item-desc lang-ar">حليب مكثف واسبريسو، بارد ومنعش.</p><p class="item-desc lang-en">Condensed milk & espresso, sweet & cold.</p>
+                    <span class="item-price">2.000 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">كورتادو</h3><h3 class="item-title lang-en">Cortado</h3>
+                    <p class="item-desc lang-ar">اسبريسو مع حليب مبخر بكمية متساوية.</p><p class="item-desc lang-en">Equal parts espresso and steamed milk.</p>
+                    <span class="item-price">1.500 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=400&q=80"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">V60</h3><h3 class="item-title lang-en">V60 Drip</h3>
+                    <p class="item-desc lang-ar">قهوة مقطرة يدوياً لمذاق نقي.</p><p class="item-desc lang-en">Hand-poured drip coffee for pure taste.</p>
+                    <span class="item-price">2.250 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=400&q=80"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">كابتشينو</h3><h3 class="item-title lang-en">Cappuccino</h3>
+                    <p class="item-desc lang-ar">رغوة حليب كثيفة مع اسبريسو غني.</p><p class="item-desc lang-en">Thick milk foam with rich espresso.</p>
+                    <span class="item-price">1.750 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="https://images.unsplash.com/photo-1521302080334-4bebac2763a6?auto=format&fit=crop&w=400&q=80"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">أمريكانو</h3><h3 class="item-title lang-en">Americano</h3>
+                    <p class="item-desc lang-ar">اسبريسو مخفف بالماء الساخن.</p><p class="item-desc lang-en">Espresso diluted with hot water.</p>
+                    <span class="item-price">1.250 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=400&q=80"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">فلات وايت</h3><h3 class="item-title lang-en">Flat White</h3>
+                    <p class="item-desc lang-ar">طبقة رقيقة من الرغوة مع نكهة قهوة قوية.</p><p class="item-desc lang-en">Microfoam over strong espresso.</p>
+                    <span class="item-price">1.600 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=400&q=80"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">موكا حار</h3><h3 class="item-title lang-en">Hot Mocha</h3>
+                    <p class="item-desc lang-ar">مزيج الشوكولاتة والقهوة والحليب.</p><p class="item-desc lang-en">Chocolate, coffee and milk blend.</p>
+                    <span class="item-price">1.900 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="upVsEXInacOAdTKA7zNgp8XKUZ1HvxWZR4zBb4IA.png"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">كراميل ماكياتو</h3><h3 class="item-title lang-en">Caramel Macchiato</h3>
+                    <p class="item-desc lang-ar">نكهة الفانيلا، حليب، وقطرات كراميل.</p><p class="item-desc lang-en">Vanilla, milk, marked with caramel.</p>
+                    <span class="item-price">1.950 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=400&q=80"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">اسبريسو دبل</h3><h3 class="item-title lang-en">Double Espresso</h3>
+                    <p class="item-desc lang-ar">جرعة مزدوجة مركزة من القهوة.</p><p class="item-desc lang-en">Concentrated double shot of coffee.</p>
+                    <span class="item-price">1.000 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="قهوة-تركية-محمد-افندي.jpg"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">قهوة تركية</h3><h3 class="item-title lang-en">Turkish Coffee</h3>
+                    <p class="item-desc lang-ar">قهوة تقليدية غنية مع الهيل.</p><p class="item-desc lang-en">Traditional rich coffee with cardamom.</p>
+                    <span class="item-price">1.250 KD</span>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="sweets" class="section-separator">
+            <h2 class="section-title">
+                <span class="lang-ar">الحلويات</span>
+                <span class="lang-en">Desserts</span>
+            </h2>
+        </div>
+
+        <div class="section-content">
+            
+            <div class="menu-item">
+                <div class="item-image"><img src="https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&w=400&q=80"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">تشيز كيك فراولة</h3><h3 class="item-title lang-en">Strawberry Cake</h3>
+                    <p class="item-desc lang-ar">طبقة غنية من الجبن ومربى الفراولة.</p><p class="item-desc lang-en">Rich cheese layer with strawberry jam.</p>
+                    <span class="item-price">2.500 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=400&q=80"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">سان سيباستيان</h3><h3 class="item-title lang-en">San Sebastian</h3>
+                    <p class="item-desc lang-ar">تشيز كيك محروق، قوام كريمي جداً.</p><p class="item-desc lang-en">Burnt cheesecake, very creamy.</p>
+                    <span class="item-price">2.750 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=400&q=80"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">تيراميسو</h3><h3 class="item-title lang-en">Tiramisu</h3>
+                    <p class="item-desc lang-ar">حلوى إيطالية بنكهة القهوة والمسكربون.</p><p class="item-desc lang-en">Italian dessert with coffee & mascarpone.</p>
+                    <span class="item-price">2.400 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="براونيز.webp"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">براونيز</h3><h3 class="item-title lang-en">Brownies</h3>
+                    <p class="item-desc lang-ar">كيك شوكولاتة كثيف مع الآيس كريم.</p><p class="item-desc lang-en">Fudgy chocolate cake with ice cream.</p>
+                    <span class="item-price">1.800 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=400&q=80"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">مولتن كيك</h3><h3 class="item-title lang-en">Molten Cake</h3>
+                    <p class="item-desc lang-ar">كيك بركاني محشو شوكولاتة ذائبة.</p><p class="item-desc lang-en">Volcano cake filled with melted chocolate.</p>
+                    <span class="item-price">2.600 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="9458B0F8-FB47-4460-A3D3-223353EA0EEC-medium.jpg"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">كوكيز كلاسيك</h3><h3 class="item-title lang-en">Classic Cookies</h3>
+                    <p class="item-desc lang-ar">كوكيز طري مع قطع الشوكولاتة البلجيكية.</p><p class="item-desc lang-en">Soft cookies with Belgian chocolate chips.</p>
+                    <span class="item-price">1.200 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="10-8-2022_13_34_13_GomhuriaOnline_1660131253.jpg"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">كيكة الزعفران</h3><h3 class="item-title lang-en">Saffron Cake</h3>
+                    <p class="item-desc lang-ar">كيكة الحليب بنكهة الزعفران الغنية.</p><p class="item-desc lang-en">Milk cake with rich saffron flavor.</p>
+                    <span class="item-price">2.300 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="88a07ce00352e18938b60d926dd340fc_w750_h750.jpg"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">كيكة العسل</h3><h3 class="item-title lang-en">Honey Cake</h3>
+                    <p class="item-desc lang-ar">طبقات رقيقة من البسكويت والعسل.</p><p class="item-desc lang-en">Thin layers of biscuit and honey.</p>
+                    <span class="item-price">2.500 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=400&q=80"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">كوكيز آيس كريم</h3><h3 class="item-title lang-en">Skillet Cookie</h3>
+                    <p class="item-desc lang-ar">كوكيز ساخن يقدم بالمقلاة مع الآيس كريم.</p><p class="item-desc lang-en">Hot pan cookie served with ice cream.</p>
+                    <span class="item-price">2.900 KD</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image"><img src="https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?auto=format&fit=crop&w=400&q=80"></div>
+                <div class="item-details">
+                    <h3 class="item-title lang-ar">تارت الفواكه</h3><h3 class="item-title lang-en">Fruit Tart</h3>
+                    <p class="item-desc lang-ar">عجينة مقرمشة وكاسترد وفواكه طازجة.</p><p class="item-desc lang-en">Crunchy crust, custard, and fresh fruits.</p>
+                    <span class="item-price">1.800 KD</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p class="lang-ar">جميع الحقوق محفوظة © 2026</p>
+        <p class="lang-en">All rights reserved © 2026</p>
+    </footer>
+
+    <script>
+        function toggleLanguage() {
+            const htmlTag = document.documentElement;
+            if (htmlTag.getAttribute('lang') === 'ar') {
+                htmlTag.setAttribute('lang', 'en');
+                htmlTag.setAttribute('dir', 'ltr');
+            } else {
+                htmlTag.setAttribute('lang', 'ar');
+                htmlTag.setAttribute('dir', 'rtl');
+            }
+        }
+    </script>
+</body>
+</html>
